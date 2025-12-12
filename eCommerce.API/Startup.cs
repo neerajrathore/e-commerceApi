@@ -1,3 +1,4 @@
+using eCommerce.API.Middlewares;
 using eCommerce.Core;
 using eCommerce.Infrastructure;
 using Microsoft.AspNetCore.Builder;
@@ -29,6 +30,8 @@ namespace eCommerce.API
             }
 
             app.UseHttpsRedirection();
+
+            app.UseExceptionHandlingMiddleware();
 
             app.UseRouting();
             app.UseAuthentication();
